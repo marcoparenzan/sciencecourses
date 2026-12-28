@@ -5,7 +5,7 @@ Courses written as notebooks on the [ScienceSharp](https://github.com/marcoparen
 | Course | Chapters | State |
 |---|---|---|
 | [Electronics, step by step](Electronics/README.md) | 302 in 31 parts, each in MatSharp, PySharp and C# | written and run; review pending |
-| [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 247 planned in 26 parts, C# first | 222 written and run in C# |
+| [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 247 planned in 26 parts, C# first | 247 written and run in C# |
 
 **Read it online:** <https://electronics-course.marcoparenzan.it>. The site shows every lesson in the three languages, has interactive labs, and can run the notebooks of the course again (**Run all**).
 

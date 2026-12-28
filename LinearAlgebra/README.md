@@ -2,7 +2,7 @@
 
 A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 247 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
 
-**State: 222 lessons of 247** written and run in C# (parts 1-19 and 23-26), not yet reviewed. Parts 20-22 (numerics and applications) are not written. MatSharp and PySharp versions come later.
+**State: all 247 lessons** written and run in C#, not yet reviewed. MatSharp and PySharp versions come later.
 
 Where is linear algebra used? Start from [part 26](Lectures/26-where-linear-algebra-is-used/README.md): electronics, sound, images, graphics, robotics and fifteen more fields.
 
@@ -27,6 +27,9 @@ Where is linear algebra used? Start from [part 26](Lectures/26-where-linear-alge
 | [Part 17. The singular value decomposition](Lectures/17-the-singular-value-decomposition/README.md) | 10 |
 | [Part 18. Complex vector spaces](Lectures/18-complex-vector-spaces/README.md) | 9 |
 | [Part 19. Fourier as a change of basis](Lectures/19-fourier-as-a-change-of-basis/README.md) | 8 |
+| [Part 20. Numbers in a computer](Lectures/20-numbers-in-a-computer/README.md) | 9 |
+| [Part 21. Graphs, chains and networks](Lectures/21-graphs-chains-and-networks/README.md) | 8 |
+| [Part 22. Data, images and learning](Lectures/22-data-images-and-learning/README.md) | 8 |
 | [Part 23. States and measurements](Lectures/23-states-and-measurements/README.md) | 10 |
 | [Part 24. Evolution in time](Lectures/24-evolution-in-time/README.md) | 10 |
 | [Part 25. Several systems, entanglement, circuits](Lectures/25-several-systems/README.md) | 10 |

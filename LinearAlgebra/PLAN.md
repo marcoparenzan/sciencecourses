@@ -3,7 +3,7 @@
 From an arrow in the plane to entangled qubits. Every matrix is first a picture of what it does to space, then a table of numbers.
 **247 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
-Status (2026-12-28): **222 lessons written and run in C#** (parts 1-19 and 23-26); parts 20-22, 25 lessons, are not written. None has been reviewed.
+Status (2026-12-28): **All 247 lessons are written and run in C#.** None has been reviewed.
 
 The order of the core topics (elimination, the four subspaces, projections, determinants, eigenvalues, singular values) takes its inspiration from Gilbert Strang's teaching of linear algebra. Text, figures, examples and exercises are written for this course.
 
@@ -480,8 +480,8 @@ Probed on 2026-12-28 by running one cell per feature on the installed MatSharp k
 | 3 | Parts 5-7, 9-11: completes the core of a first course | written and run |
 | 4 | Parts 12-19: complex numbers, eigenvalues, exponentials, decompositions | written and run |
 | 5 | Parts 23-25: quantum mechanics | written and run |
-| 6 | Parts 20-22: applications and numerics | next |
-| 7 | MatSharp and PySharp twins, after the missing functions above | |
+| 6 | Parts 20-22: applications and numerics | written and run |
+| 7 | MatSharp and PySharp twins, after the missing functions above | next |
 | 8 | Part 26: the fields of application | written and run |
 
 The web site (reading, labs, **Run all**) is decided after step 2. Candidate labs: drag the basis arrows and watch the grid; find the eigen-directions by hand; rotate the Bloch sphere.
