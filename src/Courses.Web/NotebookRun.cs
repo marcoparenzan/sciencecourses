@@ -17,7 +17,7 @@ public sealed class NotebookRun(IConfiguration config)
         if (!await slot.WaitAsync(0, cancellationToken))
             return new(null, "Another notebook is running. Try again once it finishes.");
 
-        var folder = Path.Combine(Path.GetTempPath(), "electronics-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(Path.GetTempPath(), "courses-" + Guid.NewGuid().ToString("N"));
         try
         {
             Directory.CreateDirectory(folder);

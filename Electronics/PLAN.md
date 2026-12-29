@@ -1028,7 +1028,7 @@ A feature is added just before the first lesson that needs it, with tests, and c
 Courses/Electronics/
   PLAN.md                     this file
   README.md                   where things are
-  src/                        the web application and its tests
+../src/                       the web application of all the courses, and its tests
   Lectures/
     01-circuits-constant-in-time/             one folder per part
       README.md                               the chapters of the part

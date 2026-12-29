@@ -65,6 +65,7 @@
 }
 
 @code {
+    [Parameter, EditorRequired] public string Course { get; set; } = "";
     [Parameter, EditorRequired] public string LessonId { get; set; } = "";
 
     private Lab? lab;
@@ -74,8 +75,8 @@
 
     protected override void OnParametersSet()
     {
-        if (lab?.LessonId == LessonId) return;
-        lab = LabCatalog.For(LessonId);
+        if (lab?.Course == Course && lab.LessonId == LessonId) return;
+        lab = LabCatalog.For(Course, LessonId);
         if (lab is not null) Reset();
     }
 

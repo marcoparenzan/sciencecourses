@@ -1,5 +1,5 @@
 {
-  "name": "sciencesharp-electronics-web",
+  "name": "sciencesharp-courses-web",
   "private": true,
   "scripts": {
     "build:css": "tailwindcss -i ./tailwind.css -o ./wwwroot/app.css --minify",

@@ -1,4 +1,4 @@
-@page "/lessons/{Id}"
+@page "/{Course}/lessons/{Id}"
 @inject CourseCatalog Catalog
 @inject CourseMarkdown Markdown
 @inject NavigationManager Navigation
@@ -6,16 +6,16 @@
 @if (Current is not { } lesson)
 {
     <PageTitle>Lesson unavailable</PageTitle>
-    <section class="reader"><h1>Lesson unavailable</h1><a href="/#syllabus">Browse the syllabus</a></section>
+    <section class="reader"><h1>Lesson unavailable</h1><a href="/">Browse the courses</a></section>
 }
 else
 {
     <PageTitle>@lesson.Id · @lesson.Title</PageTitle>
     <div class="lesson-layout">
         <aside class="lesson-sidebar">
-            <a class="back" href="/#syllabus"><CourseIcon Name="left" /> Syllabus</a>
+            <a class="back" href="@($"{course!.Url}#syllabus")"><CourseIcon Name="left" /> Syllabus</a>
             <nav aria-label="Course lessons">
-                @foreach (var part in Catalog.Parts)
+                @foreach (var part in course.Parts)
                 {
                     <details @key="(part.Number, lesson.Id)" open="@part.Lessons.Contains(lesson)">
                         <summary>@part.Number · @part.Title</summary>
@@ -28,15 +28,15 @@ else
             </nav>
         </aside>
         <section class="reader">
-            <p class="eyebrow">Electronics / Lesson @lesson.Id</p>
+            <p class="eyebrow">@course.Title / Lesson @lesson.Id</p>
             <h1>@lesson.Title</h1>
             <nav class="tabs" aria-label="Lesson views">
                 <a href="@lesson.Link(Language)" aria-current="@(ActiveView == "lesson" ? "page" : null)"><CourseIcon Name="book" /> Lesson</a>
-                @if (lesson.Id == "2.3")
+                @if (HasTheory(lesson))
                 {
                     <a href="@lesson.Link(Language, "theory")" aria-current="@(ActiveView == "theory" ? "page" : null)">Theory</a>
                 }
-                @if (LabCatalog.For(lesson.Id) is not null)
+                @if (LabCatalog.For(lesson.Course, lesson.Id) is not null)
                 {
                     <a href="@lesson.Link(Language, "lab")" aria-current="@(ActiveView == "lab" ? "page" : null)"><CourseIcon Name="lab" /> Lab</a>
                 }
@@ -44,7 +44,7 @@ else
                 <span class="languages" role="group" aria-label="Programming language">
                     @foreach (var language in CourseLanguage.All.Where(lesson.Has))
                     {
-                        <a href="@lesson.Link(language, View)" aria-current="@(language == Language ? "true" : null)">@language.Label</a>
+                        <a href="@lesson.Link(language, View)" aria-current="@(language == shown!.Language ? "true" : null)">@language.Label</a>
                     }
                 </span>
             </nav>
@@ -55,10 +55,10 @@ else
                     <article class="prose">@((MarkupString)(Theory ?? ""))</article>
                     break;
                 case "lab":
-                    <LabPanel @key="lesson.Id" LessonId="@lesson.Id" @rendermode="InteractiveServer" />
+                    <LabPanel @key="(lesson.Course, lesson.Id)" Course="@lesson.Course" LessonId="@lesson.Id" @rendermode="InteractiveServer" />
                     break;
                 case "notebook":
-                    <NotebookPanel @key="(lesson.Id, Language)" LessonId="@lesson.Id" Lang="@Language.Key" @rendermode="InteractiveServer" />
+                    <NotebookPanel @key="(lesson.Course, lesson.Id, shown!.Language)" Course="@lesson.Course" LessonId="@lesson.Id" Lang="@shown!.Language.Key" @rendermode="InteractiveServer" />
                     break;
                 default:
                     <article class="prose">
@@ -89,11 +89,14 @@ else
 }
 
 @code {
+    [Parameter] public string? Course { get; set; }
     [Parameter] public string? Id { get; set; }
     [SupplyParameterFromQuery] public string? View { get; set; }
     [SupplyParameterFromQuery] public string? Lang { get; set; }
     private CourseLanguage Language = CourseLanguage.MatSharp;
+    private Course? course;
     private Lesson? Current;
+    private Lesson? shown;
     private Lesson? Previous;
     private Lesson? Next;
     private string? Chapter;
@@ -102,31 +105,35 @@ else
 
     protected override void OnParametersSet()
     {
-        Current = Catalog.Find(Id);
+        course = Catalog.Find(Course);
+        Current = course?.Find(Id);
         if (Current is not { } lesson)
         {
             Navigation.NotFound();
             return;
         }
 
-        Language = CourseLanguage.From(Lang);
-        var shown = lesson.In(Language);
+        Language = CourseLanguage.From(Lang) ?? lesson.DefaultLanguage;
+        shown = lesson.In(Language);
         ActiveView = View switch
         {
             "notebook" => "notebook",
-            "theory" when lesson.Id == "2.3" => View,
-            "lab" when LabCatalog.For(lesson.Id) is not null => View,
+            "theory" when HasTheory(lesson) => View,
+            "lab" when LabCatalog.For(lesson.Course, lesson.Id) is not null => View,
             _ => "lesson"
         };
 
-        var index = Catalog.All.TakeWhile(item => item != lesson).Count();
-        Previous = index > 0 ? Catalog.All[index - 1] : null;
-        Next = index + 1 < Catalog.All.Count ? Catalog.All[index + 1] : null;
+        var all = course!.All;
+        var index = all.TakeWhile(item => item != lesson).Count();
+        Previous = index > 0 ? all[index - 1] : null;
+        Next = index + 1 < all.Count ? all[index + 1] : null;
         Chapter = ActiveView == "lesson" && File.Exists(shown.Markdown)
             ? Markdown.Render(File.ReadAllText(shown.Markdown), shown, removeTitle: true)
             : null;
         Theory = ActiveView == "theory" ? Markdown.Render(RcTheory.Text, lesson) : null;
     }
+
+    private static bool HasTheory(Lesson lesson) => lesson is { Course: "electronics", Id: "2.3" };
 }
 
 

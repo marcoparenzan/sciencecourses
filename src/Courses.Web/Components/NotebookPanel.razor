@@ -23,7 +23,7 @@
         {
             <p class="muted">Notebook execution is disabled on this server.</p>
         }
-        <a class="button secondary" href="@($"/notebooks/{LessonId}{(Lang == "m" ? "" : "?lang=" + Lang)}")" download><CourseIcon Name="download" /> Download .ipynb</a>
+        <a class="button secondary" href="@($"/{Course}/notebooks/{LessonId}?lang={Lang}")" download><CourseIcon Name="download" /> Download .ipynb</a>
     </div>
     <p role="status" class="run-status">@(running ? "Running notebook with JupyterSharp…" : result?.Message)</p>
     <h2>@(view switch { Outputs.Fresh => "Notebook, just evaluated", Outputs.Cleared => "Notebook, outputs cleared", _ => "Saved notebook" })</h2>
@@ -59,6 +59,7 @@
 }
 
 @code {
+    [Parameter, EditorRequired] public string Course { get; set; } = "";
     [Parameter, EditorRequired] public string LessonId { get; set; } = "";
     [Parameter] public string Lang { get; set; } = "m";
     private enum Outputs { Saved, Cleared, Fresh }
@@ -74,7 +75,7 @@
 
     protected override void OnInitialized()
     {
-        lesson = Catalog.Find(LessonId)?.In(CourseLanguage.From(Lang));
+        lesson = Catalog.Find(Course, LessonId)?.In(CourseLanguage.From(Lang));
         if (lesson is null)
             return;
 

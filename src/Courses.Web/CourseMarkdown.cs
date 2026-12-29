@@ -48,7 +48,7 @@ public sealed class CourseMarkdown(CourseCatalog catalog)
                 string.Equals(item.Notebook, destination, StringComparison.OrdinalIgnoreCase));
             // The plan of the course and the README of a part have no page of their own: both are the syllabus.
             link.Url = linkedLesson is not null ? linkedLesson.Link(linkedLesson.In(lesson.Language).Language) + anchor
-                : name is "PLAN.md" or "README.md" ? "/#syllabus" : null;
+                : name is "PLAN.md" or "README.md" ? $"/{lesson.Course}#syllabus" : null;
         }
 
         return Markdown.ToHtml(document, Pipeline);

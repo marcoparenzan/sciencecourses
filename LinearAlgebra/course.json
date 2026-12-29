@@ -1,0 +1,9 @@
+{
+  "title": "Linear algebra, seen as geometry",
+  "heading": "Linear algebra,",
+  "highlight": "seen as geometry.",
+  "summary": "See matrices as movements of space, then check every picture with a few lines of code.",
+  "order": 2,
+  "language": "cs",
+  "figure": { "lesson": "17.1", "file": "cell-002-1.png", "alt": "A matrix turns the unit circle into an ellipse.", "caption": "From a circle to an ellipse" }
+}

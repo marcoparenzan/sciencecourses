@@ -1,0 +1,40 @@
+@page "/{Course}/labs"
+@inject CourseCatalog Catalog
+@inject NavigationManager Navigation
+
+@if (course is not null)
+{
+    <PageTitle>Labs · @course.Title</PageTitle>
+
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+        <p class="eyebrow">@course.Title</p>
+        <h1 class="mt-2 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Labs</h1>
+        <p class="mt-4 text-lg text-slate-600">Move a value and see what changes. Each lab belongs to a lesson.</p>
+        <ul class="lab-list">
+            @foreach (var lab in LabCatalog.In(course.Slug))
+            {
+                var lesson = course.Find(lab.LessonId)!;
+                <li>
+                    <a href="@lesson.Link(lesson.DefaultLanguage, "lab")">@lab.Title</a>
+                    <span>@lab.Intro</span>
+                    <small>Lesson @lesson.Id · @lesson.Title</small>
+                </li>
+            }
+        </ul>
+    </section>
+}
+
+@code {
+    [Parameter] public string? Course { get; set; }
+    private Course? course;
+
+    protected override void OnParametersSet()
+    {
+        course = Catalog.Find(Course);
+        if (course is null || !LabCatalog.In(course.Slug).Any())
+        {
+            course = null;
+            Navigation.NotFound();
+        }
+    }
+}

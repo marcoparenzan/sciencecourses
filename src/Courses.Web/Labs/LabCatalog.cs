@@ -11,7 +11,9 @@ public static class LabCatalog
         RcCharge(), Rlc(), PolesAndZeros(), CommonEmitter(), Margins(), SallenKey(), Pid(), Monostable(), Astable(), Sampling(), Pwm(), SolarCell()
     ];
 
-    public static Lab? For(string? lessonId) => All.FirstOrDefault(lab => lab.LessonId == lessonId);
+    public static IEnumerable<Lab> In(string course) => All.Where(lab => lab.Course == course);
+
+    public static Lab? For(string course, string? lessonId) => In(course).FirstOrDefault(lab => lab.LessonId == lessonId);
 
     private static string F(double value, string format = "0.###") => Lab.Format(value, format);
 

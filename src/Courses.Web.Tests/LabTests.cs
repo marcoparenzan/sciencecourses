@@ -9,7 +9,7 @@ public class LabTests
 
     private static string Readout(string lesson, string label, params double[] values)
     {
-        var lab = LabCatalog.For(lesson)!;
+        var lab = LabCatalog.For("electronics", lesson)!;
         return lab.Compute(values.Length > 0 ? values : lab.Defaults).Readouts.Single(r => r.Label == label).Value;
     }
 
@@ -17,7 +17,7 @@ public class LabTests
     [MemberData(nameof(Labs))]
     public void ALabComputesAtTheEndsOfItsSliders(string lesson)
     {
-        var lab = LabCatalog.For(lesson)!;
+        var lab = LabCatalog.For("electronics", lesson)!;
         var cases = new List<double[]> { lab.Defaults, lab.Parameters.Select(p => p.Min).ToArray(), lab.Parameters.Select(p => p.Max).ToArray() };
         for (var i = 0; i < lab.Parameters.Count; i++)
             foreach (var end in new[] { lab.Parameters[i].Min, lab.Parameters[i].Max })

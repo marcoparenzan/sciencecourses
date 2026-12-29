@@ -1,0 +1,28 @@
+@page "/"
+@inject CourseCatalog Catalog
+
+<PageTitle>Courses · ScienceSharp</PageTitle>
+
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-18">
+    <p class="eyebrow mb-4">ScienceSharp</p>
+    <h1 class="max-w-3xl text-[clamp(2.8rem,8vw,5rem)] font-semibold leading-[0.98] tracking-[-0.06em]">
+        Courses,<br /><span class="text-blue-700">written as notebooks.</span>
+    </h1>
+    <p class="my-6 max-w-xl text-lg leading-relaxed text-slate-600">One chapter is one lesson in one notebook: read it, then run it.</p>
+    <ul class="course-list">
+        @foreach (var course in Catalog.Courses)
+        {
+            <li>
+                @if (course.Figure is var (lesson, figure))
+                {
+                    <div class="course-figure schematic-grid"><img src="@lesson.MediaUrl(figure.File)" alt="@figure.Alt" /></div>
+                }
+                <div class="course-text">
+                    <h2><a href="@course.Url">@course.Title</a></h2>
+                    <p>@course.Info.Summary</p>
+                    <small>@course.All.Count lessons in @course.Parts.Count parts · @string.Join(", ", course.Languages.Select(language => language.Label))</small>
+                </div>
+            </li>
+        }
+    </ul>
+</section>

@@ -1,0 +1,8 @@
+{
+  "title": "Electronics, step by step",
+  "heading": "Electronics,",
+  "highlight": "step by step.",
+  "summary": "Work through circuits from first principles, then test the equations in a notebook.",
+  "order": 1,
+  "figure": { "lesson": "2.3", "file": "cell-002-1.svg", "alt": "A voltage source charges a capacitor through a switch and resistor.", "caption": "Explore the RC circuit" }
+}

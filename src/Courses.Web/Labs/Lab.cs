@@ -32,6 +32,9 @@ public sealed record LabResult(IReadOnlyList<LabChart> Charts, IReadOnlyList<Lab
 public sealed record Lab(string LessonId, string Title, string Intro, string Try,
     IReadOnlyList<LabParameter> Parameters, Func<double[], LabResult> Compute)
 {
+    /// <summary>The slug of the course the lesson belongs to.</summary>
+    public string Course { get; init; } = "electronics";
+
     public double[] Defaults => Parameters.Select(p => p.Default).ToArray();
 
     public static string Format(double value, string format = "0.###") => value.ToString(format, CultureInfo.InvariantCulture);
