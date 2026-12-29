@@ -1,8 +1,8 @@
 # Linear algebra, seen as geometry
 
-A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 248 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
+A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 250 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
 
-**State: all 248 lessons** written and run in three languages, not yet reviewed. Each lesson has the same text and cells in three notebooks: C# (`lesson.cs.ipynb`, the version written first), MatSharp (`lesson.m.ipynb`, the MATLAB language) and PySharp (`lesson.py.ipynb`, Python). Nothing keeps them in step: when a lesson changes, change all three.
+**State: all 250 lessons** written and run in three languages, not yet reviewed. Each lesson has the same text and cells in three notebooks: C# (`lesson.cs.ipynb`, the version written first), MatSharp (`lesson.m.ipynb`, the MATLAB language) and PySharp (`lesson.py.ipynb`, Python). Nothing keeps them in step: when a lesson changes, change all three.
 
 Most printed numbers and figures agree. Differences: PySharp draws NumPy's random values, so the lessons with random data show other points and numbers in Python; results that are zero up to rounding (about 1e-16) can differ, as can the size of rounding errors themselves in part 20.
 
@@ -24,7 +24,7 @@ Where is linear algebra used? Start from [part 26](Lectures/26-where-linear-alge
 | [Part 12. Complex numbers](Lectures/12-complex-numbers/README.md) | 9 |
 | [Part 13. Eigenvalues and eigenvectors](Lectures/13-eigenvalues-and-eigenvectors/README.md) | 10 |
 | [Part 14. Diagonalisation, powers, Jordan form](Lectures/14-diagonalisation-powers-jordan-form/README.md) | 9 |
-| [Part 15. The exponential form](Lectures/15-the-exponential-form/README.md) | 11 |
+| [Part 15. The exponential form](Lectures/15-the-exponential-form/README.md) | 13 |
 | [Part 16. Symmetric and positive definite matrices](Lectures/16-symmetric-and-positive-definite/README.md) | 9 |
 | [Part 17. The singular value decomposition](Lectures/17-the-singular-value-decomposition/README.md) | 10 |
 | [Part 18. Complex vector spaces](Lectures/18-complex-vector-spaces/README.md) | 9 |

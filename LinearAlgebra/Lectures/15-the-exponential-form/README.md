@@ -13,5 +13,7 @@
 | 15.9 | Generators of rotations: antisymmetric matrices | [read](09-generators/lesson.cs.md), [notebook](09-generators/lesson.cs.ipynb) |
 | 15.10 | Rotations in 3D: axis, angle, Rodrigues' formula | [read](10-rodrigues/lesson.cs.md), [notebook](10-rodrigues/lesson.cs.ipynb) |
 | 15.11 | e^(A+B) is not e^A·e^B | [read](11-sum-and-product/lesson.cs.md), [notebook](11-sum-and-product/lesson.cs.ipynb) |
+| 15.12 | Poles are eigenvalues | [read](12-poles-are-eigenvalues/lesson.cs.md), [notebook](12-poles-are-eigenvalues/lesson.cs.ipynb) |
+| 15.13 | Zeros are eigenvalues too | [read](13-zeros/lesson.cs.md), [notebook](13-zeros/lesson.cs.ipynb) |
 
 Back to the [plan of the course](../../PLAN.md).

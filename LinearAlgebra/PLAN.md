@@ -1,7 +1,7 @@
 # Linear algebra, seen as geometry: course plan
 
 From an arrow in the plane to entangled qubits. Every matrix is first a picture of what it does to space, then a table of numbers.
-**248 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
+**250 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
 Status (2026-12-28): **All 247 lessons are written and run in C#.** None has been reviewed. The MatSharp and PySharp twins of all of them followed on 2026-12-29.
 
@@ -291,6 +291,8 @@ Fixed conventions:
 15.9 Generators of rotations: antisymmetric matrices
 15.10 Rotations in 3D: axis, angle, Rodrigues' formula
 15.11 e^(A+B) is not e^A·e^B
+15.12 Poles are eigenvalues
+15.13 Zeros are eigenvalues too
 
 ### 16. Symmetric and positive definite matrices
 

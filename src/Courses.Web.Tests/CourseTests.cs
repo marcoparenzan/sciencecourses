@@ -44,7 +44,7 @@ public class CourseTests(WebApplicationFactory<Program> app) : IClassFixture<Web
     {
         var course = Catalog.Find("linear-algebra")!;
         Assert.Equal(26, course.Parts.Count);
-        Assert.Equal(248, course.All.Count);
+        Assert.Equal(250, course.All.Count);
         Assert.All(course.All, lesson => Assert.Equal(CourseLanguage.CSharp, lesson.DefaultLanguage));
         // The MatSharp and PySharp twins arrive part by part: every notebook that is there has its page.
         Assert.All(course.All, lesson => Assert.All(CourseLanguage.All.Where(lesson.Has), language =>
