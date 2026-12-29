@@ -61,9 +61,9 @@ Some lessons have a **Lab** tab: sliders that redraw charts as they move, listed
 
 The site is at <https://electronics-course.marcoparenzan.it> (custom domain since 2026-12-25, with an App Service managed certificate bound by SNI; <https://electronics-marcoparenzan.azurewebsites.net> still works). Azure App Service `electronics-marcoparenzan`, resource group and plan `marcoparenzan`, subscription "Azure subscription 1", Windows, .NET 11, WebSockets on. **Run all** is on there: any visitor can run the notebooks of the courses (not code of their own), one at a time, on the CPU of the plan. The deployed site carries its own JupyterSharp with the MatSharp, PySharp and C# kernels in the `jupytersharp` folder, set with the app settings `Course__EnableExecution=true` and `Course__JupyterSharp=jupytersharp\JupyterSharp.Cli.exe`. Set `Course__EnableExecution=false` to turn it off.
 
-**The published version still is the one with only electronics.** The first deploy of this application needs `Course__ContentRoot=Content` (it was `Lectures`) and a new JupyterSharp bundle (linear algebra needs NDSharp kernel preview.9).
+**Two sites.** The address above still serves the earlier application, with only electronics. This application, with all the courses, is at <https://sciencecourses.marcoparenzan.it> (since 2026-12-29; also <https://sciencecourses-marcoparenzan.azurewebsites.net>): App Service `sciencecourses-marcoparenzan`, same resource group, plan, subscription and settings as above, except `Course__ContentRoot=Content`. The custom domain has a CNAME and an `asuid` TXT record in the DNS of `marcoparenzan.it` (at Netsons) and an App Service managed certificate bound by SNI through the REST API.
 
-It is deployed by hand; there is no pipeline. The source is public: <https://github.com/marcoparenzan/electronics-course>, linked from the site header (**Source**). To publish a new version, from the repository root:
+It is deployed by hand; there is no pipeline. The source is public: <https://github.com/marcoparenzan/sciencecourses>, linked from the site header (**Source**). To publish a new version, from the repository root:
 
 ```powershell
 $out = 'D:\Dev\BuildArtifacts\tmp\courses-publish-<date>'
@@ -74,7 +74,7 @@ foreach ($course in 'Electronics', 'LinearAlgebra') {
 }
 python src/bundle-jupytersharp.py D:\Dev\Science D:\Dev\BuildArtifacts\tmp\jupytersharp-<date> "$out\jupytersharp"
 # zip the folder, then upload the zip to Kudu (az webapp deploy dropped the connection; zipdeploy with a bearer token worked)
-curl -X POST -H "Authorization: Bearer $(az account get-access-token --subscription 'Azure subscription 1' --query accessToken -o tsv)" -H "Content-Type: application/zip" --data-binary @courses.zip "https://electronics-marcoparenzan.scm.azurewebsites.net/api/zipdeploy?isAsync=true"
+curl -X POST -H "Authorization: Bearer $(az account get-access-token --subscription 'Azure subscription 1' --query accessToken -o tsv)" -H "Content-Type: application/zip" --data-binary @courses.zip "https://sciencecourses-marcoparenzan.scm.azurewebsites.net/api/zipdeploy?isAsync=true"
 ```
 
 Build the JupyterSharp bundle once after a change in the suite and reuse it for the deploys that follow (copy its folder into the publish output as `jupytersharp`); the folders given to the script must not exist yet. Before publishing, re-run the lessons with the new bundle and compare the outputs, so that the saved pages match what **Run all** gives. When testing a bundle on this machine, clear `JUPYTERSHARP_KERNEL_PATHS`: it would replace the bundled one.

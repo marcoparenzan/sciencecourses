@@ -1,8 +1,8 @@
 # Linear algebra, seen as geometry
 
-A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 247 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
+A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 248 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
 
-**State: all 247 lessons** written and run in three languages, not yet reviewed. Each lesson has the same text and cells in three notebooks: C# (`lesson.cs.ipynb`, the version written first), MatSharp (`lesson.m.ipynb`, the MATLAB language) and PySharp (`lesson.py.ipynb`, Python). Nothing keeps them in step: when a lesson changes, change all three.
+**State: all 248 lessons** written and run in three languages, not yet reviewed. Each lesson has the same text and cells in three notebooks: C# (`lesson.cs.ipynb`, the version written first), MatSharp (`lesson.m.ipynb`, the MATLAB language) and PySharp (`lesson.py.ipynb`, Python). Nothing keeps them in step: when a lesson changes, change all three.
 
 Most printed numbers and figures agree. Differences: PySharp draws NumPy's random values, so the lessons with random data show other points and numbers in Python; results that are zero up to rounding (about 1e-16) can differ, as can the size of rounding errors themselves in part 20.
 
@@ -32,7 +32,7 @@ Where is linear algebra used? Start from [part 26](Lectures/26-where-linear-alge
 | [Part 20. Numbers in a computer](Lectures/20-numbers-in-a-computer/README.md) | 9 |
 | [Part 21. Graphs, chains and networks](Lectures/21-graphs-chains-and-networks/README.md) | 8 |
 | [Part 22. Data, images and learning](Lectures/22-data-images-and-learning/README.md) | 8 |
-| [Part 23. States and measurements](Lectures/23-states-and-measurements/README.md) | 10 |
+| [Part 23. States and measurements](Lectures/23-states-and-measurements/README.md) | 11 |
 | [Part 24. Evolution in time](Lectures/24-evolution-in-time/README.md) | 10 |
 | [Part 25. Several systems, entanglement, circuits](Lectures/25-several-systems/README.md) | 10 |
 | [Part 26. Where linear algebra is used](Lectures/26-where-linear-algebra-is-used/README.md) | 20 |

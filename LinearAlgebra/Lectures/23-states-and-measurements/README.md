@@ -12,5 +12,6 @@
 | 23.8 | Commutators and uncertainty | [read](08-commutators-uncertainty/lesson.cs.md), [notebook](08-commutators-uncertainty/lesson.cs.ipynb) |
 | 23.9 | Spin and the Stern-Gerlach experiment | [read](09-stern-gerlach/lesson.cs.md), [notebook](09-stern-gerlach/lesson.cs.ipynb) |
 | 23.10 | Density matrices: what we do not know | [read](10-density-matrices/lesson.cs.md), [notebook](10-density-matrices/lesson.cs.ipynb) |
+| 23.11 | Superposition | [read](11-superposition/lesson.cs.md), [notebook](11-superposition/lesson.cs.ipynb) |
 
 Back to the [plan of the course](../../PLAN.md).

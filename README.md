@@ -5,9 +5,9 @@ Courses written as notebooks on the [ScienceSharp](https://github.com/marcoparen
 | Course | Chapters | State |
 |---|---|---|
 | [Electronics, step by step](Electronics/README.md) | 302 in 31 parts, each in MatSharp, PySharp and C# | written and run; review pending |
-| [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 247 in 26 parts, each in C#, MatSharp and PySharp | written and run; review pending |
+| [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 248 in 26 parts, each in C#, MatSharp and PySharp | written and run; review pending |
 
-**Read electronics online:** <https://electronics-course.marcoparenzan.it> (linear algebra is not published yet). The site shows every lesson in the three languages, has interactive labs, and can run the notebooks of the course again (**Run all**).
+**Read the courses online:** <https://sciencecourses.marcoparenzan.it>. Electronics alone is also at <https://electronics-course.marcoparenzan.it>. The site shows every lesson in the three languages, has interactive labs, and can run the notebooks of the course again (**Run all**).
 
 Start with [Electronics, part 1](Electronics/Lectures/01-circuits-constant-in-time/README.md). Each part is a folder, and each chapter has its own folder inside it: `01-.../02-...` is chapter 1.2. [PLAN.md](Electronics/PLAN.md) lists every chapter and what it needed from the suite; [BOOK-COVERAGE.md](Electronics/BOOK-COVERAGE.md) maps the course against the topics of a general electronics handbook.
 

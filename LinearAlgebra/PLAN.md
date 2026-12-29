@@ -1,7 +1,7 @@
 # Linear algebra, seen as geometry: course plan
 
 From an arrow in the plane to entangled qubits. Every matrix is first a picture of what it does to space, then a table of numbers.
-**247 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
+**248 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
 Status (2026-12-28): **All 247 lessons are written and run in C#.** None has been reviewed. The MatSharp and PySharp twins of all of them followed on 2026-12-29.
 
@@ -386,6 +386,7 @@ Fixed conventions:
 23.8 Commutators and uncertainty
 23.9 Spin and the Stern-Gerlach experiment
 23.10 Density matrices: what we do not know
+23.11 Superposition
 
 ### 24. Evolution in time
 

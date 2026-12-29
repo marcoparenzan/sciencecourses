@@ -86,6 +86,8 @@ $$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle, \qquad |\alpha|^2 + |\beta|^2
 
 Vectors that differ only by a factor $e^{i\gamma}$ (a **global phase**) are the same state. A **relative** phase between $\alpha$ and $\beta$ matters.
 
+A sum like (1) is called a **superposition** of $|0\rangle$ and $|1\rangle$: a linear combination (1.3). Lesson 23.11 shows why it is not the same as not knowing which of the two we have.
+
 ## Compute
 
 ```matlab
