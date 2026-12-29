@@ -5,9 +5,9 @@ Courses written as notebooks on the [ScienceSharp](https://github.com/marcoparen
 | Course | Chapters | State |
 |---|---|---|
 | [Electronics, step by step](Electronics/README.md) | 302 in 31 parts, each in MatSharp, PySharp and C# | written and run; review pending |
-| [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 247 planned in 26 parts, C# first | 247 written and run in C# |
+| [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 247 in 26 parts, each in C#, MatSharp and PySharp | written and run; review pending |
 
-**Read it online:** <https://electronics-course.marcoparenzan.it>. The site shows every lesson in the three languages, has interactive labs, and can run the notebooks of the course again (**Run all**).
+**Read electronics online:** <https://electronics-course.marcoparenzan.it> (linear algebra is not published yet). The site shows every lesson in the three languages, has interactive labs, and can run the notebooks of the course again (**Run all**).
 
 Start with [Electronics, part 1](Electronics/Lectures/01-circuits-constant-in-time/README.md). Each part is a folder, and each chapter has its own folder inside it: `01-.../02-...` is chapter 1.2. [PLAN.md](Electronics/PLAN.md) lists every chapter and what it needed from the suite; [BOOK-COVERAGE.md](Electronics/BOOK-COVERAGE.md) maps the course against the topics of a general electronics handbook.
 
@@ -23,7 +23,7 @@ To run the lessons on your own machine you need the .NET 11 SDK, the `jupytersha
 
 `jupytersharp` 0.3.1-net11-preview.10 or later. MatSharp kernel preview.17 is the first with `atand`, `besselj`, `stairs` and the other functions that lessons 9.8 and 21.10 use. As of 2026-12-25 it is built from source (MatSharp `main`), not yet published as a package; with preview.16 every other lesson runs.
 
-The web site does not depend on what is installed: it carries its own JupyterSharp with the three kernels, built from source by [src/bundle-jupytersharp.py](Electronics/src/bundle-jupytersharp.py).
+The web site does not depend on what is installed: it carries its own JupyterSharp with the three kernels, built from source by [src/bundle-jupytersharp.py](src/bundle-jupytersharp.py).
 
 ## Run a lesson
 
@@ -48,13 +48,13 @@ Every lesson has the same text and the same cells in three notebooks:
 
 Numbers that come from random generators (Monte Carlo, noise) differ between MatSharp and the other two. They also differ between PySharp and C# in the lessons with seeded draws (13 of them), since PySharp draws NumPy's values and C# keeps its own generator. Other numbers agree, at times printed in another format. When a lesson changes, change all three notebooks: nothing keeps them in step.
 
-## Read it in the browser on your machine
+## Read them in the browser on your machine
 
 ```powershell
-dotnet run --project Electronics\src\Courses.Web
+dotnet run --project src\Courses.Web
 ```
 
-See [the application](Electronics/src/README.md): how it finds the lessons, how **Run all** works, the labs and how the site is published.
+One application serves all the courses. See [the application](src/README.md): how it finds courses and lessons, how **Run all** works, the labs and how the site is published.
 
 ## License
 

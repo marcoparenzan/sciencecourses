@@ -3,7 +3,7 @@
 From an arrow in the plane to entangled qubits. Every matrix is first a picture of what it does to space, then a table of numbers.
 **247 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
-Status (2026-12-28): **All 247 lessons are written and run in C#.** None has been reviewed.
+Status (2026-12-28): **All 247 lessons are written and run in C#.** None has been reviewed. The MatSharp and PySharp twins of all of them followed on 2026-12-29.
 
 The order of the core topics (elimination, the four subspaces, projections, determinants, eigenvalues, singular values) takes its inspiration from Gilbert Strang's teaching of linear algebra. Text, figures, examples and exercises are written for this course.
 
@@ -440,7 +440,7 @@ One page for each field: the problems it solves with matrices, and one worked ex
 
 ## Languages and tools
 
-**C#** comes first: `lesson.cs.ipynb` is the reference notebook, on the short functions of `NDSharp.Science`. **MatSharp** (`lesson.m.ipynb`) and **PySharp** (`lesson.py.ipynb`) twins with the same text and cells follow later. All run in JupyterSharp.
+**C#** comes first: `lesson.cs.ipynb` is the reference notebook, on the short functions of `NDSharp.Science`. **MatSharp** (`lesson.m.ipynb`) and **PySharp** (`lesson.py.ipynb`) twins have the same text and cells. All run in JupyterSharp.
 
 There is no course library: what is missing is added to the base libraries of the suite.
 
@@ -452,23 +452,12 @@ Added on 2026-12-28 to `NDSharp.Plot` and `NDSharp.Science`: arrows, polygons an
 
 ### MatSharp and PySharp, for the twins
 
-Probed on 2026-12-28 by running one cell per feature on the installed MatSharp kernel and on the PySharp kernel built on 2026-12-23 in `BuildArtifacts`. C# (`NDSharp.Science`) was **not** probed.
+Added on 2026-12-28 and 29 while writing the twins.
 
-| Feature | MatSharp | PySharp | First needed |
-|---|---|---|---|
-| Arrows in the plane | `quiver` runs | `quiver` missing | 1.1 |
-| Filled polygons | `fill` runs | not probed | 2.1 |
-| 3D lines | `plot3` missing | runs | 1.6 |
-| 3D arrows | `quiver3` missing | `quiver` missing | 1.7 |
-| Surfaces and planes | `surf` missing | `plot_surface` missing | 4.3 |
-| `rref`, `null`, `orth` | missing | (not in NumPy) | 7.3 |
-| `sqrtm`, `logm` | missing | not probed | 17.9, 18.8 |
-| `jordan` | missing | (not in NumPy) | 14.6, by hand |
-| Animation | not probed | `matplotlib.animation` missing | optional |
+- **MatSharp:** `plot3`, `quiver3`, `fill3`, `zlabel`, `zlim`, `view` and text in 3D; complex Hermitian `eig`; full and economy `svd`; `orth`, `null`, `rref`; `chol(A,'lower')`; `"#rrggbb"` colours; colour and width options of `bar` and `contour`; stacked plots are spaced when their titles collide.
+- **PySharp:** `quiver` in 2D and 3D, `fill`, `Poly3DCollection` face colours; `kron`, `vdot`, `tril`, `triu`, `vander`, `row_stack`, `linalg.matrix_power`, `qr`, `cholesky`, `cond`; complex Hermitian `eigh` and complex `svd`; `.real` and `.imag` on Python numbers.
 
-`expm`, `eig` (also with complex results), `svd` and `kron` run in MatSharp. A cell that runs has not been checked for correct values or for a correct figure.
-
-3D drawing is the main gap: half of the geometry of parts 1, 2, 4, 7, 9 and 10 needs it. NDSharp.Plot already has a 3D camera, lines and scatter.
+Not added: animation. Where a language has no function for something (for example a Jordan form), the lesson writes it out.
 
 ## Order of work
 
@@ -481,7 +470,7 @@ Probed on 2026-12-28 by running one cell per feature on the installed MatSharp k
 | 4 | Parts 12-19: complex numbers, eigenvalues, exponentials, decompositions | written and run |
 | 5 | Parts 23-25: quantum mechanics | written and run |
 | 6 | Parts 20-22: applications and numerics | written and run |
-| 7 | MatSharp and PySharp twins, after the missing functions above | next |
+| 7 | MatSharp and PySharp twins, with the functions above | written and run |
 | 8 | Part 26: the fields of application | written and run |
 
 The web site (reading, labs, **Run all**) is decided after step 2. Candidate labs: drag the basis arrows and watch the grid; find the eigen-directions by hand; rotate the Bloch sphere.
@@ -489,5 +478,5 @@ The web site (reading, labs, **Run all**) is decided after step 2. Candidate lab
 ## Decisions (2026-12-28)
 
 1. The lessons do not mention the inspiration of this plan.
-2. C# first; MatSharp and PySharp later.
+2. C# first; MatSharp and PySharp later (done on 2026-12-29).
 3. The name is `LinearAlgebra`.

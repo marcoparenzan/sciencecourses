@@ -2,7 +2,9 @@
 
 A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 247 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
 
-**State: all 247 lessons** written and run in C#, not yet reviewed. MatSharp and PySharp versions come later.
+**State: all 247 lessons** written and run in three languages, not yet reviewed. Each lesson has the same text and cells in three notebooks: C# (`lesson.cs.ipynb`, the version written first), MatSharp (`lesson.m.ipynb`, the MATLAB language) and PySharp (`lesson.py.ipynb`, Python). Nothing keeps them in step: when a lesson changes, change all three.
+
+Most printed numbers and figures agree. Differences: PySharp draws NumPy's random values, so the lessons with random data show other points and numbers in Python; results that are zero up to rounding (about 1e-16) can differ, as can the size of rounding errors themselves in part 20.
 
 Where is linear algebra used? Start from [part 26](Lectures/26-where-linear-algebra-is-used/README.md): electronics, sound, images, graphics, robotics and fifteen more fields.
 
@@ -39,13 +41,26 @@ Where is linear algebra used? Start from [part 26](Lectures/26-where-linear-alge
 
 ## Installation
 
-The .NET 11 SDK, `jupytersharp` and the `ndsharp` kernel `NDSharp.JupyterSharp.Kernel` **0.1.0-net11-preview.9** or later, which carries the drawing functions of this course. As of 2026-12-28 that version is in the local package feed only, not on the public one. To run from the source of NDSharp:
+The .NET 11 SDK, `jupytersharp` and three kernels:
+
+| Notebook | Kernel | Version |
+|---|---|---|
+| `lesson.cs.ipynb` | `NDSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.9 or later |
+| `lesson.m.ipynb` | `MatSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.17 or later, with `MatSharp.NDSharp` 0.1.1-net11-preview.13 |
+| `lesson.py.ipynb` | `PySharp.JupyterSharp.Kernel` | 0.1.1-net11-preview.15 or later |
+
+As of 2026-12-29 these versions are not on the public package feed. To run from source:
 
 ```powershell
-dotnet publish ..\..\NDSharp\src\NDSharp.JupyterSharp.Kernel -c Release -o D:\Dev\BuildArtifacts\Courses\kernels\ndsharp
-$env:JUPYTERSHARP_KERNEL_PATHS = 'D:\Dev\BuildArtifacts\Courses\kernels\ndsharp'
+$k = 'D:\Dev\BuildArtifacts\Courses\kernels'
+dotnet publish ..\..\NDSharp\src\NDSharp.JupyterSharp.Kernel -c Release -o $k\ndsharp
+dotnet publish ..\..\MatSharp\src\MatSharp.JupyterSharp.Kernel -c Release -o $k\matsharp
+dotnet publish ..\..\PySharp\src\PySharp.JupyterSharp.Kernel -c Release -p:PySharpExternalNatives=true -o $k\pysharp
+$env:JUPYTERSHARP_KERNEL_PATHS = "$k\ndsharp;$k\matsharp;$k\pysharp"
 cd Lectures\02-matrices-as-movements\01-read-the-columns
 jupytersharp run lesson.cs.ipynb --in-place --markdown lesson.cs.md
+jupytersharp run lesson.m.ipynb --in-place --markdown lesson.m.md
+jupytersharp run lesson.py.ipynb --in-place --markdown lesson.py.md
 ```
 
-`lesson.cs.md` and `lesson.cs_images` are generated: edit only the notebook.
+The `lesson.*.md` files and `lesson.*_images` folders are generated: edit only the notebooks.
