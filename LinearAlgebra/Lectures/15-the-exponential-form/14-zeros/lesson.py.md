@@ -1,12 +1,12 @@
-# 15.13 Zeros are eigenvalues too
+# 15.14 Zeros are eigenvalues too
 
 **Question.** Can a system move, pushed by an input, while its output stays exactly zero?
 
-**You need:** 15.12, 7.6. **You get:** zeros as the places where a block matrix loses rank, and poles that cancel.
+**You need:** 15.13, 7.6. **You get:** zeros as the places where a block matrix loses rank, and poles that cancel.
 
 ## The picture
 
-The system of 15.12, the input $u = -2e^{-2t}$ and the initial state $(1, -2)$. The state and the input move; the output does not. Here $x_2$ (thick) and $u$ (dotted) are the same curve.
+The system of 15.13, the input $u = -2e^{-2t}$ and the initial state $(1, -2)$. The state and the input move; the output does not. Here $x_2$ (thick) and $u$ (dotted) are the same curve.
 
 ```python
 # Helpers of this lesson

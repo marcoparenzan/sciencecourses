@@ -1,8 +1,8 @@
-# 15.12 Poles are eigenvalues
+# 15.13 Poles are eigenvalues
 
 **Question.** A system has the transfer function $H(s) = \dfrac{s+2}{(s+1)(s+4)}$. Where are its poles inside a matrix?
 
-**You need:** 13.3, 14.6, 15.6. **You get:** poles as eigenvalues, eigenvectors as the modes of the motion.
+**You need:** 13.3, 14.6, 15.12. **You get:** poles as eigenvalues, eigenvectors as the modes of the motion.
 
 ## The picture
 
@@ -97,7 +97,7 @@ They are the eigenvalues $-1$ and $-4$ of the state matrix $A$.
 
 ## Limits
 
-Every pole is an eigenvalue, but an eigenvalue can be missing from $H$: a mode that the input does not reach or the output does not see (15.13). A repeated eigenvalue with too few eigenvectors also gives $t e^{\lambda t}$ (14.6).
+Every pole is an eigenvalue, but an eigenvalue can be missing from $H$: a mode that the input does not reach or the output does not see (15.14). A repeated eigenvalue with too few eigenvectors also gives $t e^{\lambda t}$ (14.6).
 
 ## Exercises
 
