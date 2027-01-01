@@ -1,0 +1,9 @@
+{
+  "title": "Time series, one forecast at a time",
+  "heading": "Time series,",
+  "highlight": "one forecast at a time.",
+  "summary": "Forecast, then check on days the method has not seen: does it beat something simpler?",
+  "order": 3,
+  "language": "cs",
+  "figure": { "lesson": "2.7", "file": "cell-008-1.png", "alt": "Errors of four forecasting methods at 26 successive origins.", "caption": "Four methods, 26 tests" }
+}

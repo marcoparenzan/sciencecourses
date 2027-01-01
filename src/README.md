@@ -1,6 +1,6 @@
 # ScienceSharp Courses · web application
 
-Installation: the .NET 11 SDK is enough to read the courses. **Run all** also needs `jupytersharp` 0.3.1-net11-preview.10 or later and the kernels of the [course list](../README.md#installation): MatSharp kernel 0.1.0-net11-preview.17 or later (the first with `atand` and `besselj`, used by electronics 9.8 and 21.10; built from source until it is packed), PySharp kernel 0.1.1-net11-preview.14, NDSharp kernel 0.1.0-net11-preview.4 for electronics and 0.1.0-net11-preview.9 for linear algebra.
+Installation: the .NET 11 SDK is enough to read the courses. **Run all** also needs `jupytersharp` 0.3.1-net11-preview.10 or later and the kernels of the [course list](../README.md#installation): MatSharp kernel 0.1.0-net11-preview.17 or later (the first with `atand` and `besselj`, used by electronics 9.8 and 21.10; built from source until it is packed), PySharp kernel 0.1.1-net11-preview.14, NDSharp kernel 0.1.0-net11-preview.4 for electronics 0.1.0-net11-preview.9 for linear algebra and 0.1.0-net11-preview.10 for time series.
 
 From the repository root:
 
@@ -68,7 +68,7 @@ It is deployed by hand; there is no pipeline. The source is public: <https://git
 ```powershell
 $out = 'D:\Dev\BuildArtifacts\tmp\courses-publish-<date>'
 dotnet publish src/Courses.Web -c Release -o $out
-foreach ($course in 'Electronics', 'LinearAlgebra') {
+foreach ($course in 'Electronics', 'LinearAlgebra', 'TimeSeries') {
     New-Item -ItemType Directory -Force "$out\Content\$course" | Out-Null
     Copy-Item "$course\Lectures", "$course\course.json" "$out\Content\$course" -Recurse
 }

@@ -6,6 +6,7 @@ Courses written as notebooks on the [ScienceSharp](https://github.com/marcoparen
 |---|---|---|
 | [Electronics, step by step](Electronics/README.md) | 302 in 31 parts, each in MatSharp, PySharp and C# | written and run; review pending |
 | [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 251 in 26 parts, each in C#, MatSharp and PySharp | written and run; review pending |
+| [Time series, one forecast at a time](TimeSeries/README.md) | 92, in C# and PySharp | written and run; not reviewed, not published |
 
 **Read the courses online:** <https://sciencecourses.marcoparenzan.it>. Electronics alone is also at <https://electronics-course.marcoparenzan.it>. The site shows every lesson in the three languages, has interactive labs, and can run the notebooks of the course again (**Run all**).
 
@@ -19,7 +20,7 @@ To run the lessons on your own machine you need the .NET 11 SDK, the `jupytersha
 |---|---|---|
 | `lesson.m.ipynb` (MatSharp, MATLAB language) | `MatSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.17 or later |
 | `lesson.py.ipynb` (PySharp, Python) | `PySharp.JupyterSharp.Kernel` | 0.1.1-net11-preview.14 or later |
-| `lesson.cs.ipynb` (C#) | `NDSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.4 or later |
+| `lesson.cs.ipynb` (C#) | `NDSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.4 or later; 0.1.0-net11-preview.10 or later for the time series course |
 
 `jupytersharp` 0.3.1-net11-preview.10 or later. MatSharp kernel preview.17 is the first with `atand`, `besselj`, `stairs` and the other functions that lessons 9.8 and 21.10 use. As of 2026-12-25 it is built from source (MatSharp `main`), not yet published as a package; with preview.16 every other lesson runs.
 
