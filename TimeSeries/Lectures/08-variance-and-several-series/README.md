@@ -10,5 +10,7 @@
 | 8.6 | Spurious regression | [read](06-spurious-regression/lesson.cs.md), [notebook](06-spurious-regression/lesson.cs.ipynb) |
 | 8.7 | Several series together: VAR | [read](07-var/lesson.cs.md), [notebook](07-var/lesson.cs.ipynb) |
 | 8.8 | Regression with external variables | [read](08-external-variables/lesson.cs.md), [notebook](08-external-variables/lesson.cs.ipynb) |
+| 8.9 | Cointegration: walks that stay together | [read](09-cointegration/lesson.cs.md), [notebook](09-cointegration/lesson.cs.ipynb) |
+| 8.10 | Error correction | [read](10-error-correction/lesson.cs.md), [notebook](10-error-correction/lesson.cs.ipynb) |
 
 Back to the [plan of the course](../../PLAN.md).

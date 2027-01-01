@@ -331,6 +331,79 @@ def stamps():
     return ["time", "kw"], rows
 
 
+def waves():
+    """Two waves hidden in noise: period 24 (amplitude 3) and period 6 (amplitude 1.5), noise sd 2."""
+    e = gauss(101, 240, 2.0)
+    return table(["t", "value"], index(240),
+                 [10 + 3 * math.cos(2 * math.pi * t / 24 - 1.0) + 1.5 * math.cos(2 * math.pi * t / 6 + 0.5) + e[t] for t in range(240)])
+
+
+def faint():
+    """A wave of period 10 and amplitude 0.7 inside noise of sd 1.5: too weak to see by eye."""
+    e = gauss(102, 300, 1.5)
+    return table(["t", "value"], index(300), [0.7 * math.cos(2 * math.pi * t / 10) + e[t] for t in range(300)])
+
+
+def cycle():
+    """An AR(2) with a rough cycle and no exact period: phi 1.5, -0.75."""
+    return table(["t", "value"], index(512), arma(103, 512, phi=(1.5, -0.75)))
+
+
+def campaign():
+    """Daily orders. From day 120 a new price raises the level by 12; on day 200 an advertisement adds 30, fading by 0.7 a day."""
+    e = arma(104, 300, phi=(0.6,), sigma=3.0)
+    out, extra = [], 0.0
+    for t in range(300):
+        extra = 30.0 if t == 200 else 0.7 * extra
+        out.append(100 + (12 if t >= 120 else 0) + extra + e[t])
+    return table(["day", "orders"], index(300), out)
+
+
+def disturbed():
+    """An AR(1), phi 0.7, with four disturbances: a wrong reading at 60, an abnormal shock at 140,
+    a change of level at 220 and a jump at 310 that fades by 0.9 a sample. kind: 1 additive, 2 innovational, 3 level, 4 temporary."""
+    rng, y, value, kind = random.Random(105), [], 0.0, [0.0] * 400
+    for t in range(600):
+        value = 0.7 * value + rng.gauss(0, 1) + (8.0 if t == 340 else 0.0)
+        y.append(50 + value)
+    y = y[200:]
+    y[60] += 9.0
+    for t in range(220, 400):
+        y[t] += 7.0
+    for t in range(310, 400):
+        y[t] += 9.0 * 0.9 ** (t - 310)
+    kind[60], kind[140], kind[220], kind[310] = 1.0, 2.0, 3.0, 4.0
+    return table(["t", "value", "kind"], index(400), y, kind)
+
+
+def heating():
+    """Boiler power x (an AR(1)) and room temperature y: y reacts after 3 samples and keeps 0.7 of the previous effect,
+    y_t = 5 + 2 x_{t-3} / (1 - 0.7 B) + noise."""
+    x = arma(106, 500, phi=(0.6,))
+    noise = arma(107, 500, phi=(0.5,), sigma=0.8)
+    effect, y = 0.0, []
+    for t in range(500):
+        effect = 0.7 * effect + (2.0 * x[t - 3] if t >= 3 else 0.0)
+        y.append(5 + effect + noise[t])
+    return table(["t", "x", "y"], index(400), x[100:], y[100:])
+
+
+def pair():
+    """Two prices that share one random walk: y = 5 + 0.8 x + an AR(1) gap with phi 0.8. z is a walk of its own."""
+    x = cumulate(gauss(108, 500), 100)
+    gap = arma(109, 500, phi=(0.8,), sigma=1.0)
+    z = cumulate(gauss(110, 500), 100)
+    return table(["t", "x", "y", "z"], index(500), x, [5 + 0.8 * x[t] + gap[t] for t in range(500)], z)
+
+
+def filling():
+    """Weights of filled packs, target 500 g, sd 2 g. From pack 150 the machine drifts up by 1.2 g, less than one sd.
+    shifted: 1 after the change."""
+    e = gauss(111, 300, 2.0)
+    return table(["pack", "grams", "shifted"], index(300),
+                 [500 + (1.2 if t >= 150 else 0.0) + e[t] for t in range(300)], [1.0 if t >= 150 else 0.0 for t in range(300)])
+
+
 if __name__ == "__main__":
     header, rows = globals()[sys.argv[1]]()
     with open(f"{sys.argv[2]}/{sys.argv[1]}.csv", "w", newline="\n") as out:

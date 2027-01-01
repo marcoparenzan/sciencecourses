@@ -2,7 +2,7 @@
 
 A course on looking at series, forecasting them and judging the forecasts: every method is compared with a simpler one on data it has not seen. [PLAN.md](PLAN.md) describes the course and how a lesson is built.
 
-**State: 92 lessons** written and run in C# and PySharp. Online at <https://sciencecourses.marcoparenzan.it/time-series>; not reviewed by a person.
+**State: 108 lessons** written and run in C# and PySharp. Online at <https://sciencecourses.marcoparenzan.it/time-series>; not reviewed by a person.
 
 | Part | Lessons |
 |---|---|
@@ -13,9 +13,11 @@ A course on looking at series, forecasting them and judging the forecasts: every
 | [5. Decomposition](Lectures/05-decomposition/README.md) | 7 |
 | [6. State space and the Kalman filter](Lectures/06-state-space/README.md) | 8 |
 | [7. ARMA and ARIMA models](Lectures/07-arima/README.md) | 10 |
-| [8. Changing variance and several series](Lectures/08-variance-and-several-series/README.md) | 8 |
-| [9. Anomalies and outliers](Lectures/09-anomalies/README.md) | 11 |
+| [8. Changing variance and several series](Lectures/08-variance-and-several-series/README.md) | 10 |
+| [9. Anomalies and outliers](Lectures/09-anomalies/README.md) | 12 |
 | [10. Uncertainty and decisions](Lectures/10-uncertainty-and-decisions/README.md) | 8 |
+| [11. The frequency domain](Lectures/11-frequency/README.md) | 7 |
+| [12. Inputs and interventions](Lectures/12-inputs-and-interventions/README.md) | 6 |
 
 ## Installation
 
@@ -23,10 +25,10 @@ The .NET 11 SDK, `jupytersharp` and two kernels:
 
 | Notebook | Kernel | Version |
 |---|---|---|
-| `lesson.cs.ipynb` | `NDSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.10 or later (the first with `MathemaSharp.TimeSeries`) |
+| `lesson.cs.ipynb` | `NDSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.11 or later |
 | `lesson.py.ipynb` | `PySharp.JupyterSharp.Kernel` | 0.1.1-net11-preview.15 or later |
 
-The C# kernel preview.10 and `MathemaSharp.TimeSeries` preview.5 are in the local feed (2027-01-01). To build the two kernels from source, from this folder:
+The C# kernel preview.11 and `MathemaSharp.TimeSeries` preview.6 are in the local feed (2027-01-01). To build the two kernels from source, from this folder:
 
 ```powershell
 $k = 'D:\Dev\BuildArtifacts\TimeSeries\kernels'

@@ -13,5 +13,6 @@
 | 9.9 | A production line: three faults, three tools | [read](09-production-line/lesson.cs.md), [notebook](09-production-line/lesson.cs.ipynb) |
 | 9.10 | From alarms to KPIs: downtime and OEE | [read](10-alarms-to-kpi/lesson.cs.md), [notebook](10-alarms-to-kpi/lesson.cs.ipynb) |
 | 9.11 | A photovoltaic plant, end to end | [read](11-photovoltaic-plant/lesson.cs.md), [notebook](11-photovoltaic-plant/lesson.cs.ipynb) |
+| 9.12 | EWMA: a chart for small drifts | [read](12-ewma-control-chart/lesson.cs.md), [notebook](12-ewma-control-chart/lesson.cs.ipynb) |
 
 Back to the [plan of the course](../../PLAN.md).

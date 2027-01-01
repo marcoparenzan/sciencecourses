@@ -2,9 +2,9 @@
 
 From the ideas behind a series to forecasting it with a stated uncertainty. One question runs through every lesson: **does this method beat a simpler one, on data it has not seen?**
 
-**92 lessons in 10 parts**, numbered part.chapter. Every chapter is one lesson: one notebook that can be published as a single lecture.
+**108 lessons in 12 parts**, numbered part.chapter. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
-Status (2027-01-01): **all 92 lessons are written and run** in C# and PySharp. None has been reviewed by a person. The course was published on 2027-01-01 at <https://sciencecourses.marcoparenzan.it/time-series>.
+Status (2027-01-01): **all 108 lessons are written and run** in C# and PySharp. None has been reviewed by a person. The course is published (first 92 lessons, then parts 11 and 12 and lessons 8.9, 8.10, 9.12, both on 2027-01-01) at <https://sciencecourses.marcoparenzan.it/time-series>.
 
 ## The ideas that run through the course
 
@@ -72,19 +72,31 @@ Related: lesson 22.6 of the linear algebra course shows the filter as a projecti
 
 7.1 Moving average processes · 7.2 ARMA · 7.3 Stationarity and invertibility · 7.4 ARIMA · 7.5 Estimation by Hannan-Rissanen · 7.6 Maximum likelihood · 7.7 Residual diagnostics · 7.8 Choosing the order · 7.9 Seasonal ARIMA · 7.10 SES is ARIMA(0,1,1)
 
-### 8. Volatility and several series (8)
+### 8. Volatility and several series (10)
 
-8.1 Variance that changes · 8.2 ARCH · 8.3 GARCH · 8.4 Forecasting the variance · 8.5 Two series together: cross-correlation · 8.6 Spurious regression · 8.7 VAR · 8.8 Regression with external variables
+8.1 Variance that changes · 8.2 ARCH · 8.3 GARCH · 8.4 Forecasting the variance · 8.5 Two series together: cross-correlation · 8.6 Spurious regression · 8.7 VAR · 8.8 Regression with external variables · 8.9 Cointegration · 8.10 Error correction
 
-### 9. Anomalies and alarms (11)
+### 9. Anomalies and alarms (12)
 
 Built on the scenarios of [SignalLab](https://github.com/marcoparenzan/SignalLab): a photovoltaic plant, a production line, a building.
 
-9.1 What you did not expect: residuals from a model · 9.2 Rolling z-score · 9.3 Median, MAD and a frozen baseline · 9.4 Seasonal score · 9.5 CUSUM · 9.6 Hysteresis: one alarm per episode · 9.7 Precision and recall of events · 9.8 Anomalies from forecast errors · 9.9 A production line: three faults, three tools · 9.10 From alarms to KPIs: downtime and OEE · 9.11 A photovoltaic plant, end to end
+9.1 What you did not expect: residuals from a model · 9.2 Rolling z-score · 9.3 Median, MAD and a frozen baseline · 9.4 Seasonal score · 9.5 CUSUM · 9.6 Hysteresis: one alarm per episode · 9.7 Precision and recall of events · 9.8 Anomalies from forecast errors · 9.9 A production line: three faults, three tools · 9.10 From alarms to KPIs: downtime and OEE · 9.11 A photovoltaic plant, end to end · 9.12 EWMA: a chart for small drifts
 
 ### 10. Uncertainty (8)
 
 10.1 Why one number is not enough · 10.2 Intervals from normal errors · 10.3 Intervals that grow with the horizon · 10.4 Bootstrap of residuals · 10.5 Quantiles and pinball loss · 10.6 Coverage · 10.7 Conformal intervals · 10.8 Deciding with a forecast: the cost of being wrong
+
+### 11. The frequency domain (7)
+
+11.1 A series as a sum of waves · 11.2 The periodogram · 11.3 Aliasing and leakage · 11.4 Is the peak real? · 11.5 The spectrum of a process · 11.6 Estimating the spectrum · 11.7 What filters do
+
+### 12. Inputs and interventions (6)
+
+12.1 Step, pulse, fade · 12.2 Estimating the effect of an event · 12.3 Four kinds of outliers · 12.4 Finding them all · 12.5 Prewhitening · 12.6 Transfer function models and leading indicators
+
+### Not covered
+
+Long memory and fractional differencing, threshold and other nonlinear models, VARMA and Johansen's method, Bayesian estimation, the effect of aggregation on a model.
 
 ### Second release (not planned lesson by lesson)
 
@@ -94,8 +106,9 @@ Lag features and trees, LSTM, Transformers, pre-trained models. The library has 
 
 | Need | For | State (2027-01-01) |
 |---|---|---|
-| `MathemaSharp.TimeSeries` in the C# notebook kernel | every C# lesson | done: `NDSharp.JupyterSharp.Kernel` 0.1.0-net11-preview.10, packed to the local feed |
+| `MathemaSharp.TimeSeries` in the C# notebook kernel | every C# lesson | done: `NDSharp.JupyterSharp.Kernel` 0.1.0-net11-preview.11, packed to the local feed |
 | Correlation, stationarity tests, Box-Cox, multiplicative Holt-Winters, Kalman smoother, exact likelihood ARIMA, order selection, seasonal ARIMA, prediction intervals | 1.13, 3, 4, 6, 7, 8, 10 | done: `MathemaSharp.TimeSeries` 0.3.0-net11-preview.5, packed to the local feed |
+| Periodogram and spectra, regression with ARMA errors, typed outliers, transfer function, cointegration, EWMA chart | 8.9, 8.10, 9.12, 11, 12 | done: `MathemaSharp.TimeSeries` 0.3.0-net11-preview.6, packed to the local feed |
 
 ## Still to do
 
