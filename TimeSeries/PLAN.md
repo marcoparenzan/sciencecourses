@@ -106,9 +106,9 @@ Lag features and trees, LSTM, Transformers, pre-trained models. The library has 
 
 | Need | For | State (2027-01-01) |
 |---|---|---|
-| `MathemaSharp.TimeSeries` in the C# notebook kernel | every C# lesson | done: `NDSharp.JupyterSharp.Kernel` 0.1.0-net11-preview.11, packed to the local feed |
+| `MathemaSharp.TimeSeries` in the C# notebook kernel | every C# lesson | done: `NDSharp.JupyterSharp.Kernel` 0.1.0-net11-preview.11, on the local and public feeds |
 | Correlation, stationarity tests, Box-Cox, multiplicative Holt-Winters, Kalman smoother, exact likelihood ARIMA, order selection, seasonal ARIMA, prediction intervals | 1.13, 3, 4, 6, 7, 8, 10 | done: `MathemaSharp.TimeSeries` 0.3.0-net11-preview.5, packed to the local feed |
-| Periodogram and spectra, regression with ARMA errors, typed outliers, transfer function, cointegration, EWMA chart | 8.9, 8.10, 9.12, 11, 12 | done: `MathemaSharp.TimeSeries` 0.3.0-net11-preview.6, packed to the local feed |
+| Periodogram and spectra, regression with ARMA errors, typed outliers, transfer function, cointegration, EWMA chart | 8.9, 8.10, 9.12, 11, 12 | done: `MathemaSharp.TimeSeries` 0.3.0-net11-preview.6, on the local and public feeds |
 
 ## Still to do
 

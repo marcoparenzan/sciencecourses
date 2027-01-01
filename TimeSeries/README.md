@@ -28,7 +28,7 @@ The .NET 11 SDK, `jupytersharp` and two kernels:
 | `lesson.cs.ipynb` | `NDSharp.JupyterSharp.Kernel` | 0.1.0-net11-preview.11 or later |
 | `lesson.py.ipynb` | `PySharp.JupyterSharp.Kernel` | 0.1.1-net11-preview.15 or later |
 
-The C# kernel preview.11 and `MathemaSharp.TimeSeries` preview.6 are in the local feed (2027-01-01). To build the two kernels from source, from this folder:
+The C# kernel preview.11 and `MathemaSharp.TimeSeries` preview.6 are in the local feed and on <https://nuget.marcoparenzan.com> (2027-01-02). To build the two kernels from source, from this folder:
 
 ```powershell
 $k = 'D:\Dev\BuildArtifacts\TimeSeries\kernels'
