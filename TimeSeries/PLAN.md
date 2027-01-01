@@ -4,7 +4,7 @@ From the ideas behind a series to forecasting it with a stated uncertainty. One 
 
 **92 lessons in 10 parts**, numbered part.chapter. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
-Status (2027-01-01): **all 92 lessons are written and run** in C# and PySharp. None has been reviewed by a person. Nothing is published.
+Status (2027-01-01): **all 92 lessons are written and run** in C# and PySharp. None has been reviewed by a person. The course was published on 2027-01-01 at <https://sciencecourses.marcoparenzan.it/time-series>.
 
 ## The ideas that run through the course
 
@@ -99,6 +99,5 @@ Lag features and trees, LSTM, Transformers, pre-trained models. The library has 
 
 ## Still to do
 
-1. Review of the lessons, on the local site, by a person.
-2. Pack the library and the kernel, then publish the course (add `TimeSeries` to the list of courses in the deploy steps of [../src/README.md](../src/README.md)).
-3. Second release: machine learning methods.
+1. Review of the lessons by a person.
+2. Second release: machine learning methods.

@@ -2,7 +2,7 @@
 
 A course on looking at series, forecasting them and judging the forecasts: every method is compared with a simpler one on data it has not seen. [PLAN.md](PLAN.md) describes the course and how a lesson is built.
 
-**State: 92 lessons** written and run in C# and PySharp. Not reviewed by a person, not published.
+**State: 92 lessons** written and run in C# and PySharp. Online at <https://sciencecourses.marcoparenzan.it/time-series>; not reviewed by a person.
 
 | Part | Lessons |
 |---|---|

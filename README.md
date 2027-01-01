@@ -6,7 +6,7 @@ Courses written as notebooks on the [ScienceSharp](https://github.com/marcoparen
 |---|---|---|
 | [Electronics, step by step](Electronics/README.md) | 302 in 31 parts, each in MatSharp, PySharp and C# | written and run; review pending |
 | [Linear algebra, seen as geometry](LinearAlgebra/README.md) | 251 in 26 parts, each in C#, MatSharp and PySharp | written and run; review pending |
-| [Time series, one forecast at a time](TimeSeries/README.md) | 92, in C# and PySharp | written and run; not reviewed, not published |
+| [Time series, one forecast at a time](TimeSeries/README.md) | 92, in C# and PySharp | written and run, online; not reviewed |
 
 **Read the courses online:** <https://sciencecourses.marcoparenzan.it>. Electronics alone is also at <https://electronics-course.marcoparenzan.it>. The site shows every lesson in the three languages, has interactive labs, and can run the notebooks of the course again (**Run all**).
 
