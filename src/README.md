@@ -1,6 +1,6 @@
 # ScienceSharp Courses · web application
 
-Installation: the .NET 11 SDK is enough to read the courses. **Run all** also needs `jupytersharp` 0.3.1-net11-preview.10 or later and the kernels of the [course list](../README.md#installation): MatSharp kernel 0.1.0-net11-preview.17 or later (the first with `atand` and `besselj`, used by electronics 9.8 and 21.10; built from source until it is packed), PySharp kernel 0.1.1-net11-preview.14, NDSharp kernel 0.1.0-net11-preview.4 for electronics 0.1.0-net11-preview.9 for linear algebra 0.1.0-net11-preview.11 for time series; electromagnetism needs NDSharp kernel 0.1.0-net11-preview.13 and PySharp kernel 0.1.1-net11-preview.17.
+Installation: the .NET 11 SDK is enough to read the courses. **Run all** also needs `jupytersharp` 0.3.1-net11-preview.10 or later and the kernels of the [course list](../README.md#installation): MatSharp kernel 0.1.0-net11-preview.17 or later (the first with `atand` and `besselj`, used by electronics 9.8 and 21.10; built from source until it is packed), PySharp kernel 0.1.1-net11-preview.14, NDSharp kernel 0.1.0-net11-preview.4 for electronics 0.1.0-net11-preview.9 for linear algebra 0.1.0-net11-preview.11 for time series; electromagnetism needs NDSharp kernel 0.1.0-net11-preview.14 and PySharp kernel 0.1.1-net11-preview.19.
 
 From the repository root:
 
@@ -73,8 +73,10 @@ foreach ($course in 'Electronics', 'LinearAlgebra', 'TimeSeries', 'Electromagnet
     Copy-Item "$course\Lectures", "$course\course.json" "$out\Content\$course" -Recurse
 }
 python src/bundle-jupytersharp.py D:\Dev\Science D:\Dev\BuildArtifacts\tmp\jupytersharp-<date> "$out\jupytersharp"
-# zip the folder, then upload the zip to Kudu (az webapp deploy dropped the connection; zipdeploy with a bearer token worked)
+# zip the folder, stop the app (see below), then upload the zip to Kudu (az webapp deploy dropped the connection; zipdeploy with a bearer token worked)
 curl -X POST -H "Authorization: Bearer $(az account get-access-token --subscription 'Azure subscription 1' --query accessToken -o tsv)" -H "Content-Type: application/zip" --data-binary @courses.zip "https://sciencecourses-marcoparenzan.scm.azurewebsites.net/api/zipdeploy?isAsync=true"
 ```
+
+**Stop the app while the files are copied** (`az webapp stop`, then `az webapp start` when `/api/deployments/latest` reports status 4; `-g marcoparenzan -n sciencecourses-marcoparenzan`). On 2027-01-02 a deploy to the running site restarted the application during the copy: it found a lesson file still open, failed at startup and answered 500.30 until it was restarted by hand. The site is unreachable while stopped; not yet tried with this order.
 
 Build the JupyterSharp bundle once after a change in the suite and reuse it for the deploys that follow (copy its folder into the publish output as `jupytersharp`); the folders given to the script must not exist yet. Before publishing, re-run the lessons with the new bundle and compare the outputs, so that the saved pages match what **Run all** gives. When testing a bundle on this machine, clear `JUPYTERSHARP_KERNEL_PATHS`: it would replace the bundled one.

@@ -103,7 +103,7 @@ A dipole: only its moment $IA$ and its direction survive, and the field falls as
 
 ## Limits
 
-Near the loop the approximation fails. Inside a permanent magnet one needs the magnetisation (5.10).
+Near the loop the approximation fails. Inside a permanent magnet one needs the magnetisation (5.11).
 
 ## Exercises
 

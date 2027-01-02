@@ -2,9 +2,9 @@
 
 From the meaning of a vector field to Maxwell's equations, boundary value problems, matter, waves, radiation and relativity. One question runs through the course: **which laws are independent, and which follow from them?**
 
-**79 lessons in 10 parts**, numbered part.chapter. Every chapter is one lesson: one notebook that can be published as a single lecture.
+**82 lessons in 10 parts**, numbered part.chapter. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
-Status (2027-01-02): all 79 lessons are written and run in C# and PySharp. None has been reviewed by a person. Online at https://sciencecourses.marcoparenzan.it.
+Status (2027-01-02): all 82 lessons are written and run in C# and PySharp. None has been reviewed by a person. Online at https://sciencecourses.marcoparenzan.it.
 
 ## The ideas that run through the course
 
@@ -71,9 +71,10 @@ A lesson has: a question, the idea with its equations, what the library gives, a
 5.6 Ampère's law and topology: linking  
 5.7 The magnetic dipole  
 5.8 The magnetic scalar potential and shielding  
-5.9 Forces and torques on currents  
-5.10 Magnetic materials: M and H  
-5.11 Ferromagnetism: a field that remembers  
+5.9 Magnetic multipoles at every order  
+5.10 Forces and torques on currents  
+5.11 Magnetic materials: M and H  
+5.12 Ferromagnetism: a field that remembers  
 
 ### 6. Induction
 
@@ -116,6 +117,7 @@ A lesson has: a question, the idea with its equations, what the library gives, a
 9.3 Beyond the electric dipole  
 9.4 The half-wave antenna  
 9.5 Larmor, scattering and the atom that should collapse  
+9.6 Radiation reaction  
 
 ### 10. Relativity
 
@@ -125,6 +127,7 @@ A lesson has: a question, the idea with its equations, what the library gives, a
 10.4 Magnetism is electricity seen in motion  
 10.5 The field of a moving charge  
 10.6 The field tensor and the invariants  
-10.7 Maxwell's equations in four dimensions  
-10.8 The Lagrangian of a charge and of the field  
-10.9 A charge at nearly the speed of light  
+10.7 Electrodynamics of moving matter  
+10.8 Maxwell's equations in four dimensions  
+10.9 The Lagrangian of a charge and of the field  
+10.10 A charge at nearly the speed of light  
