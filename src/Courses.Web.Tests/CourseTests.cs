@@ -55,8 +55,8 @@ public class CourseTests(WebApplicationFactory<Program> app) : IClassFixture<Web
     public void TheElectromagnetismCourseIsInCSharpAndPySharp()
     {
         var course = Catalog.Find("electromagnetism")!;
-        Assert.Equal(5, course.Parts.Count);
-        Assert.Equal(30, course.All.Count);
+        Assert.Equal(10, course.Parts.Count);
+        Assert.Equal(79, course.All.Count);
         Assert.All(course.All, lesson => Assert.Equal(CourseLanguage.CSharp, lesson.DefaultLanguage));
         Assert.All(course.All, lesson => Assert.All([CourseLanguage.CSharp, CourseLanguage.PySharp], language =>
             Assert.True(lesson.Has(language) && File.Exists(lesson.In(language).Markdown), $"{lesson.Id} lacks {language.Label}")));

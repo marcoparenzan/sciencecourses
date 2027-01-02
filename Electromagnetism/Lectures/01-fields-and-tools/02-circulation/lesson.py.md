@@ -14,98 +14,44 @@ If $\vec F$ is a force, this is the work. On a **closed** path it is the **circu
 
 A field that is the gradient of a potential, $\vec F = \nabla f$, gives $f(\text{end}) - f(\text{start})$: the path does not matter and the circulation is zero.
 
-## The tools of the course
+## In the library
 
-The first cell holds the few functions every lesson uses: vectors, sums along paths and over surfaces, and drawing.
+The equations are implemented once, in `MathemaSharp.Electromagnetics`; C# calls it directly, PySharp through the `electromagnetics` module.
+
+`VectorCalculus.LineIntegral(field, curve)` is sum (1). `Curves.Circle` and `Curves.Segment` give paths; `Curve<T>` takes any $\vec r(t)$.
 
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
+import electromagnetics as em          # the equations: MathemaSharp.Electromagnetics
 
 BLUE, ORANGE, GREEN, PURPLE, GRAY = '#2a78d6', '#eb6834', '#1b9e5a', '#8250c4', '#8c8c8c'
-EPS0, MU0, C0 = 8.8541878128e-12, 1.25663706212e-6, 299792458.0
-K = 1 / (4 * np.pi * EPS0)
+C0, EPS0, MU0, QE, ME, MP, GRAV, K = em.Constants.All()
 
 def check(condition, what):
     if not condition:
         raise AssertionError('check failed: ' + what)
 
 def V(x, y, z=0.0):
-    """One vector, or an array of vectors: the three components are on the last axis."""
-    x, y, z = np.asarray(x, dtype=float), np.asarray(y, dtype=float), np.asarray(z, dtype=float)
-    zero = x * 0 + y * 0 + z * 0
-    return np.stack([x + zero, y + zero, z + zero], axis=-1)
-
-def dot(a, b):
-    return np.sum(a * b, axis=-1)
+    return np.array([x, y, z], dtype=float)
 
 def norm(a):
     return np.sqrt(np.sum(a * a, axis=-1))
 
-def line_integral(F, r, a, b, n=2000):
-    """Sum of F . dl along the path r(t), a <= t <= b (midpoint rule)."""
-    t = a + (b - a) / n * np.arange(n + 1)
-    return np.sum(dot(F(r((t[1:] + t[:-1]) / 2)), r(t[1:]) - r(t[:-1])))
-
-def flux(F, s, u0, u1, v0, v1, n=100):
-    """Sum of F . n dA over the surface s(u, v); the normal is (ds/du) x (ds/dv)."""
-    du, dv = (u1 - u0) / n, (v1 - v0) / n
-    u = np.repeat(u0 + (np.arange(n) + 0.5) * du, n)
-    v = np.tile(v0 + (np.arange(n) + 0.5) * dv, n)
-    normal = np.cross(s(u + du / 2, v) - s(u - du / 2, v), s(u, v + dv / 2) - s(u, v - dv / 2))
-    return np.sum(dot(F(s(u, v)), normal))
-
-def sphere(c, radius):
-    """u is the angle from the top, v the angle around; the normal points out."""
-    return lambda u, v: c + V(radius * np.sin(u) * np.cos(v), radius * np.sin(u) * np.sin(v), radius * np.cos(u))
-
-def sphere_flux(F, c, radius):
-    return flux(F, sphere(c, radius), 0, np.pi, 0, 2 * np.pi)
-
-def ring(x0, y0, radius, z0=0.0):
-    """A circle in the plane z = z0, anticlockwise seen from above."""
-    return lambda t: V(x0 + radius * np.cos(t), y0 + radius * np.sin(t), z0)
-
-def divergence(F, p, h=1e-5):
-    steps = np.eye(3) * h
-    return sum((F(p + steps[i])[i] - F(p - steps[i])[i]) / (2 * h) for i in range(3))
-
-def curl(F, p, h=1e-5):
-    steps = np.eye(3) * h
-    dx, dy, dz = [(F(p + steps[i]) - F(p - steps[i])) / (2 * h) for i in range(3)]
-    return np.array([dy[2] - dz[1], dz[0] - dx[2], dx[1] - dy[0]])
-
+# Drawing. Arrows of the same length on a grid of the plane z = 0: the direction of the field.
 def arrows(F, half, count=13, color=GRAY):
-    """Arrows of the same length on a grid of the plane z = 0: the direction of the field."""
     step = 2 * half / (count - 1)
-    for i in range(count):
-        for j in range(count):
-            x, y = -half + i * step, -half + j * step
-            f = F(V(x, y))
-            size = np.hypot(f[0], f[1])
-            if not np.isfinite(size) or size == 0:
-                continue
-            a = 0.75 * step / size
-            plt.quiver([x - a * f[0] / 2], [y - a * f[1] / 2], [a * f[0]], [a * f[1]], angles='xy', scale_units='xy', scale=1, color=color)
+    points = np.array([[-half + i * step, -half + j * step, 0] for i in range(count) for j in range(count)])
+    f = F(points)
+    for p, v in zip(points, f):
+        size = np.hypot(v[0], v[1])
+        if not np.isfinite(size) or size == 0:
+            continue
+        a = 0.75 * step / size
+        plt.quiver([p[0] - a * v[0] / 2], [p[1] - a * v[1] / 2], [a * v[0]], [a * v[1]], angles='xy', scale_units='xy', scale=1, color=color)
 
 def field_line(F, x, y, half, color=BLUE, sense=1):
-    """Small steps along the direction of the field (midpoint method)."""
-    h = sense * half / 150
-    xs, ys = [x], [y]
-    for i in range(900):
-        f = F(V(x, y))
-        size = np.hypot(f[0], f[1])
-        if not size > 0:
-            break
-        g = F(V(x + h / 2 * f[0] / size, y + h / 2 * f[1] / size))
-        next_size = np.hypot(g[0], g[1])
-        if not next_size > 0:
-            break
-        x, y = x + h * g[0] / next_size, y + h * g[1] / next_size
-        if abs(x) > half or abs(y) > half:
-            break
-        xs.append(x)
-        ys.append(y)
+    xs, ys = em.FieldLines.Trace(F, x, y, half, sense * half / 150)
     plt.plot(xs, ys, color=color, linewidth=1.2)
 
 def dot2(x, y, color=ORANGE):
@@ -123,12 +69,8 @@ def frame(half):
 Two fields and the unit circle: one goes round, one goes out.
 
 ```python
-def swirl(p):
-    return V(-p[..., 1], p[..., 0])
-
-def out(p):
-    return V(p[..., 0], p[..., 1])
-
+swirl = em.Fields.Linear((0, -1, 0), (1, 0, 0), (0, 0, 0))
+out = em.Fields.Linear((1, 0, 0), (0, 1, 0), (0, 0, 0))
 plt.figure(figsize=(10, 5))
 t = np.linspace(0, 2 * np.pi, 241)
 for i, (F, title) in enumerate(((swirl, 'swirl (-y, x)'), (out, 'outflow (x, y)'))):
@@ -148,8 +90,9 @@ Circulation round circles of three radii.
 
 ```python
 for radius in (0.5, 1.0, 2.0):
-    s = line_integral(swirl, ring(0, 0, radius), 0, 2 * np.pi)
-    o = line_integral(out, ring(0, 0, radius), 0, 2 * np.pi)
+    circle = em.Curves.Circle((0, 0, 0), radius)
+    s = em.VectorCalculus.LineIntegral(swirl, circle)
+    o = em.VectorCalculus.LineIntegral(out, circle)
     print(f'radius {radius:g}: swirl {s:.3f} (2 pi r^2 = {2 * np.pi * radius * radius:.3f}), outflow {abs(o):.3f}')
 ```
 
@@ -164,13 +107,9 @@ radius 2: swirl 25.133 (2 pi r^2 = 25.133), outflow 0.000
 $(x,y) = \nabla\,\frac{x^2+y^2}{2}$, so from $(1,0)$ to $(0,2)$ any path gives $\frac{4-1}{2} = 1.5$.
 
 ```python
-def straight(t):
-    return V(1 - t, 2 * t)
-
-def corner(t):
-    return V(np.where(t < 0.5, 1 - 2 * t, 0), np.where(t < 0.5, 0, 4 * t - 2))
-
-a, b = line_integral(out, straight, 0, 1), line_integral(out, corner, 0, 1)
+a = em.VectorCalculus.LineIntegral(out, em.Curves.Segment((1, 0, 0), (0, 2, 0)))
+b = (em.VectorCalculus.LineIntegral(out, em.Curves.Segment((1, 0, 0), (0, 0, 0)))
+     + em.VectorCalculus.LineIntegral(out, em.Curves.Segment((0, 0, 0), (0, 2, 0))))
 print(f'straight {a:.3f}, through the origin {b:.3f}')
 check(abs(a - 1.5) < 1e-6 and abs(b - 1.5) < 1e-6, 'the path does not matter')
 ```

@@ -1,6 +1,6 @@
 # ScienceSharp Courses · web application
 
-Installation: the .NET 11 SDK is enough to read the courses. **Run all** also needs `jupytersharp` 0.3.1-net11-preview.10 or later and the kernels of the [course list](../README.md#installation): MatSharp kernel 0.1.0-net11-preview.17 or later (the first with `atand` and `besselj`, used by electronics 9.8 and 21.10; built from source until it is packed), PySharp kernel 0.1.1-net11-preview.14, NDSharp kernel 0.1.0-net11-preview.4 for electronics 0.1.0-net11-preview.9 for linear algebra and 0.1.0-net11-preview.11 for time series.
+Installation: the .NET 11 SDK is enough to read the courses. **Run all** also needs `jupytersharp` 0.3.1-net11-preview.10 or later and the kernels of the [course list](../README.md#installation): MatSharp kernel 0.1.0-net11-preview.17 or later (the first with `atand` and `besselj`, used by electronics 9.8 and 21.10; built from source until it is packed), PySharp kernel 0.1.1-net11-preview.14, NDSharp kernel 0.1.0-net11-preview.4 for electronics 0.1.0-net11-preview.9 for linear algebra 0.1.0-net11-preview.11 for time series; electromagnetism needs NDSharp kernel 0.1.0-net11-preview.13 and PySharp kernel 0.1.1-net11-preview.17.
 
 From the repository root:
 

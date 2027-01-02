@@ -14,98 +14,44 @@ If $\vec F$ is the velocity of water, $\Phi$ is litres per second. A uniform fie
 
 With a surface $\vec s(u,v)$, the piece of area with its normal is $d\vec A = \partial_u\vec s \times \partial_v \vec s \; du\,dv$.
 
-## The tools of the course
+## In the library
 
-The first cell holds the few functions every lesson uses: vectors, sums along paths and over surfaces, and drawing.
+The equations are implemented once, in `MathemaSharp.Electromagnetics`; C# calls it directly, PySharp through the `electromagnetics` module.
+
+`VectorCalculus.Flux(field, surface)` is sum (1). `Surfaces` has spheres, discs, patches and cubes, all with the normal of $\partial_u\vec s\times\partial_v\vec s$.
 
 ```python
 import numpy as np
 import matplotlib.pyplot as plt
+import electromagnetics as em          # the equations: MathemaSharp.Electromagnetics
 
 BLUE, ORANGE, GREEN, PURPLE, GRAY = '#2a78d6', '#eb6834', '#1b9e5a', '#8250c4', '#8c8c8c'
-EPS0, MU0, C0 = 8.8541878128e-12, 1.25663706212e-6, 299792458.0
-K = 1 / (4 * np.pi * EPS0)
+C0, EPS0, MU0, QE, ME, MP, GRAV, K = em.Constants.All()
 
 def check(condition, what):
     if not condition:
         raise AssertionError('check failed: ' + what)
 
 def V(x, y, z=0.0):
-    """One vector, or an array of vectors: the three components are on the last axis."""
-    x, y, z = np.asarray(x, dtype=float), np.asarray(y, dtype=float), np.asarray(z, dtype=float)
-    zero = x * 0 + y * 0 + z * 0
-    return np.stack([x + zero, y + zero, z + zero], axis=-1)
-
-def dot(a, b):
-    return np.sum(a * b, axis=-1)
+    return np.array([x, y, z], dtype=float)
 
 def norm(a):
     return np.sqrt(np.sum(a * a, axis=-1))
 
-def line_integral(F, r, a, b, n=2000):
-    """Sum of F . dl along the path r(t), a <= t <= b (midpoint rule)."""
-    t = a + (b - a) / n * np.arange(n + 1)
-    return np.sum(dot(F(r((t[1:] + t[:-1]) / 2)), r(t[1:]) - r(t[:-1])))
-
-def flux(F, s, u0, u1, v0, v1, n=100):
-    """Sum of F . n dA over the surface s(u, v); the normal is (ds/du) x (ds/dv)."""
-    du, dv = (u1 - u0) / n, (v1 - v0) / n
-    u = np.repeat(u0 + (np.arange(n) + 0.5) * du, n)
-    v = np.tile(v0 + (np.arange(n) + 0.5) * dv, n)
-    normal = np.cross(s(u + du / 2, v) - s(u - du / 2, v), s(u, v + dv / 2) - s(u, v - dv / 2))
-    return np.sum(dot(F(s(u, v)), normal))
-
-def sphere(c, radius):
-    """u is the angle from the top, v the angle around; the normal points out."""
-    return lambda u, v: c + V(radius * np.sin(u) * np.cos(v), radius * np.sin(u) * np.sin(v), radius * np.cos(u))
-
-def sphere_flux(F, c, radius):
-    return flux(F, sphere(c, radius), 0, np.pi, 0, 2 * np.pi)
-
-def ring(x0, y0, radius, z0=0.0):
-    """A circle in the plane z = z0, anticlockwise seen from above."""
-    return lambda t: V(x0 + radius * np.cos(t), y0 + radius * np.sin(t), z0)
-
-def divergence(F, p, h=1e-5):
-    steps = np.eye(3) * h
-    return sum((F(p + steps[i])[i] - F(p - steps[i])[i]) / (2 * h) for i in range(3))
-
-def curl(F, p, h=1e-5):
-    steps = np.eye(3) * h
-    dx, dy, dz = [(F(p + steps[i]) - F(p - steps[i])) / (2 * h) for i in range(3)]
-    return np.array([dy[2] - dz[1], dz[0] - dx[2], dx[1] - dy[0]])
-
+# Drawing. Arrows of the same length on a grid of the plane z = 0: the direction of the field.
 def arrows(F, half, count=13, color=GRAY):
-    """Arrows of the same length on a grid of the plane z = 0: the direction of the field."""
     step = 2 * half / (count - 1)
-    for i in range(count):
-        for j in range(count):
-            x, y = -half + i * step, -half + j * step
-            f = F(V(x, y))
-            size = np.hypot(f[0], f[1])
-            if not np.isfinite(size) or size == 0:
-                continue
-            a = 0.75 * step / size
-            plt.quiver([x - a * f[0] / 2], [y - a * f[1] / 2], [a * f[0]], [a * f[1]], angles='xy', scale_units='xy', scale=1, color=color)
+    points = np.array([[-half + i * step, -half + j * step, 0] for i in range(count) for j in range(count)])
+    f = F(points)
+    for p, v in zip(points, f):
+        size = np.hypot(v[0], v[1])
+        if not np.isfinite(size) or size == 0:
+            continue
+        a = 0.75 * step / size
+        plt.quiver([p[0] - a * v[0] / 2], [p[1] - a * v[1] / 2], [a * v[0]], [a * v[1]], angles='xy', scale_units='xy', scale=1, color=color)
 
 def field_line(F, x, y, half, color=BLUE, sense=1):
-    """Small steps along the direction of the field (midpoint method)."""
-    h = sense * half / 150
-    xs, ys = [x], [y]
-    for i in range(900):
-        f = F(V(x, y))
-        size = np.hypot(f[0], f[1])
-        if not size > 0:
-            break
-        g = F(V(x + h / 2 * f[0] / size, y + h / 2 * f[1] / size))
-        next_size = np.hypot(g[0], g[1])
-        if not next_size > 0:
-            break
-        x, y = x + h * g[0] / next_size, y + h * g[1] / next_size
-        if abs(x) > half or abs(y) > half:
-            break
-        xs.append(x)
-        ys.append(y)
+    xs, ys = em.FieldLines.Trace(F, x, y, half, sense * half / 150)
     plt.plot(xs, ys, color=color, linewidth=1.2)
 
 def dot2(x, y, color=ORANGE):
@@ -141,12 +87,11 @@ plt.show()
 A field of strength 1 along $x$, a unit square tilted by several angles.
 
 ```python
-def uniform(p):
-    return V(np.ones(p.shape[:-1]), 0, 0)
-
+uniform = em.Fields.Uniform((1, 0, 0))
 for degrees in (0, 30, 60, 90):
     a = degrees * np.pi / 180
-    phi = flux(uniform, lambda u, v: V(-u * np.sin(a), u * np.cos(a), v), 0, 1, 0, 1)
+    square = em.Surfaces.Patch((0, 0, 0), (-np.sin(a), np.cos(a), 0), (0, 0, 1))
+    phi = em.VectorCalculus.Flux(uniform, square)
     c = np.cos(a)
     print(f'angle {degrees:2}: flux {0 if abs(phi) < 1e-9 else phi:.3f}, cosine {0 if abs(c) < 1e-9 else c:.3f}')
 ```
@@ -163,11 +108,10 @@ angle 90: flux 0.000, cosine 0.000
 Through a **closed** sphere: the field $(x,y,z)$ is normal to it everywhere, so the flux is $r \cdot 4\pi r^2$. A uniform field enters on one side and leaves on the other.
 
 ```python
-def radial(p):
-    return p
-
+radial = em.Fields.Linear((1, 0, 0), (0, 1, 0), (0, 0, 1))
 r = 1.5
-total, through = sphere_flux(radial, V(0, 0), r), sphere_flux(uniform, V(0, 0), r)
+ball = em.Surfaces.Sphere((0, 0, 0), r)
+total, through = em.VectorCalculus.Flux(radial, ball), em.VectorCalculus.Flux(uniform, ball)
 print(f'radial field {total:.2f}, expected {4 * np.pi * r ** 3:.2f}')
 print(f'uniform field {abs(through):.3f}')
 check(abs(total - 4 * np.pi * r ** 3) < 0.01 and abs(through) < 1e-6, 'flux through a sphere')
