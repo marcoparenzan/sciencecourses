@@ -10,5 +10,6 @@
 | 7.6 | Row space and left null space | [read](06-row-space-and-left-null-space/lesson.cs.md), [notebook](06-row-space-and-left-null-space/lesson.cs.ipynb) |
 | 7.7 | The big picture: two spaces on each side, at right angles | [read](07-the-big-picture/lesson.cs.md), [notebook](07-the-big-picture/lesson.cs.ipynb) |
 | 7.8 | Rank one: the building block | [read](08-rank-one/lesson.cs.md), [notebook](08-rank-one/lesson.cs.ipynb) |
+| 7.9 | A = CR: independent columns times row echelon form | [read](09-a-equals-cr/lesson.cs.md), [notebook](09-a-equals-cr/lesson.cs.ipynb) |
 
 Back to the [plan of the course](../../PLAN.md).

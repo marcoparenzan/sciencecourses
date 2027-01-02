@@ -68,7 +68,7 @@ It is deployed by hand; there is no pipeline. The source is public: <https://git
 ```powershell
 $out = 'D:\Dev\BuildArtifacts\tmp\courses-publish-<date>'
 dotnet publish src/Courses.Web -c Release -o $out
-foreach ($course in 'Electronics', 'LinearAlgebra', 'TimeSeries') {
+foreach ($course in 'Electronics', 'LinearAlgebra', 'TimeSeries', 'Electromagnetism') {
     New-Item -ItemType Directory -Force "$out\Content\$course" | Out-Null
     Copy-Item "$course\Lectures", "$course\course.json" "$out\Content\$course" -Recurse
 }

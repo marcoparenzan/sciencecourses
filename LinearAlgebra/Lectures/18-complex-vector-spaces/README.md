@@ -11,5 +11,6 @@
 | 18.7 | Bras, kets and outer products | [read](07-bras-and-kets/lesson.cs.md), [notebook](07-bras-and-kets/lesson.cs.ipynb) |
 | 18.8 | Functions of a matrix | [read](08-functions-of-a-matrix/lesson.cs.md), [notebook](08-functions-of-a-matrix/lesson.cs.ipynb) |
 | 18.9 | The Pauli matrices | [read](09-pauli/lesson.cs.md), [notebook](09-pauli/lesson.cs.ipynb) |
+| 18.10 | The map of matrices | [read](10-the-map-of-matrices/lesson.cs.md), [notebook](10-the-map-of-matrices/lesson.cs.ipynb) |
 
 Back to the [plan of the course](../../PLAN.md).

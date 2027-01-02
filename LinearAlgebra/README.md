@@ -1,8 +1,8 @@
 # Linear algebra, seen as geometry
 
-A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 251 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
+A course on matrices as movements of space: multiplication, systems of equations, bases and change of basis, eigenvalues, the exponential form, complex numbers and quantum mechanics. 253 lessons in 26 parts, written as notebooks on the ScienceSharp suite.
 
-**State: all 251 lessons** written and run in three languages, not yet reviewed. Each lesson has the same text and cells in three notebooks: C# (`lesson.cs.ipynb`, the version written first), MatSharp (`lesson.m.ipynb`, the MATLAB language) and PySharp (`lesson.py.ipynb`, Python). Nothing keeps them in step: when a lesson changes, change all three.
+**State: all 253 lessons** written and run in three languages, not yet reviewed. Each lesson has the same text and cells in three notebooks: C# (`lesson.cs.ipynb`, the version written first), MatSharp (`lesson.m.ipynb`, the MATLAB language) and PySharp (`lesson.py.ipynb`, Python). Nothing keeps them in step: when a lesson changes, change all three.
 
 Most printed numbers and figures agree. Differences: PySharp draws NumPy's random values, so the lessons with random data show other points and numbers in Python; results that are zero up to rounding (about 1e-16) can differ, as can the size of rounding errors themselves in part 20.
 

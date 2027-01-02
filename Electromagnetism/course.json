@@ -1,0 +1,14 @@
+{
+  "title": "Electromagnetism, law by law",
+  "heading": "Electromagnetism,",
+  "highlight": "law by law.",
+  "summary": "Four equations and one force, each checked by a sum you can run: which laws are independent, and which follow?",
+  "order": 4,
+  "language": "cs",
+  "figure": {
+    "lesson": "2.2",
+    "file": "cell-006-1.png",
+    "alt": "Arrows and field lines of two opposite charges.",
+    "caption": "A dipole"
+  }
+}

@@ -1,9 +1,9 @@
 # Linear algebra, seen as geometry: course plan
 
 From an arrow in the plane to entangled qubits. Every matrix is first a picture of what it does to space, then a table of numbers.
-**251 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
+**253 lessons in 26 parts**, numbered part.chapter: 8.3 is the third chapter of part 8. Every chapter is one lesson: one notebook that can be published as a single lecture.
 
-Status (2026-12-28): **All 247 lessons are written and run in C#.** None has been reviewed. The MatSharp and PySharp twins of all of them followed on 2026-12-29.
+Status (2027-01-02): **All 253 lessons are written and run in C#, MatSharp and PySharp.** None has been reviewed.
 
 The order of the core topics (elimination, the four subspaces, projections, determinants, eigenvalues, singular values) takes its inspiration from Gilbert Strang's teaching of linear algebra. Text, figures, examples and exercises are written for this course.
 
@@ -191,6 +191,7 @@ Fixed conventions:
 7.6 Row space and left null space
 7.7 The big picture: two spaces on each side, at right angles
 7.8 Rank one: the building block
+7.9 A = CR: independent columns times row echelon form
 
 ### 8. Bases and change of basis
 
@@ -331,6 +332,7 @@ Fixed conventions:
 18.7 Bras, kets and outer products
 18.8 Functions of a matrix
 18.9 The Pauli matrices
+18.10 The map of matrices
 
 ### 19. Fourier as a change of basis
 
